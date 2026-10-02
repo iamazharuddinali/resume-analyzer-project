@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2>Welcome, {{ session["name"] }}!👋</h2>
+
+<div class="card">
+    <h3>Resume Analyzer</h3>
+
+    <form method="POST" enctype="multipart/form-data">
+        <textarea name="resume" placeholder="Paste your resume (Optional)"></textarea>
+
+        <p>OR Upload File</p>
+        <input type="file" name="file">
+
+        <input
+            type="text"
+            name="role"
+            placeholder="What you want to become? (e.g. Software Engineer, Data Scientist, etc.)"
+            required
+        >
+
+        <button type="submit">Analyze Resume</button>
+    </form>
+</div>
+
+{% if result %}
+<div class="red">
+
+    {% if result.error %}
+    <p style="color:red;">{{ result.error }}</p>
+    {% endif %}
+
+    <h3>Skills</h3>
+    {% if result.get("skills") %}
+    <ul>
+        {% for s in result.get("skills", []) %}
+        <li>{{ s }}</li>
+        {% endfor %}
+    </ul>
+    {% else %}
+    <p>No relevant skills were found in your resume for the selected career goal.</p>
+    {% endif %}
+
+    <h3>Missing Skills</h3>
+    <ul>
+        {% for s in result.get("missing_skills", []) %}
+        <li>{{ s }}</li>
+        {% endfor %}
+    </ul>
+
+    <h3>Roadmap</h3>
+    <ul>
+        {% for s in result.get("roadmap", []) %}
+        <li>{{ s }}</li>
+        {% endfor %}
+    </ul>
+
+</div>
+{% endif %}
+
+{% endblock %}

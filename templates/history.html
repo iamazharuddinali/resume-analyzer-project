@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2>Your History</h2>
+
+{% for r in reports %}
+
+<div class="card">
+
+    <p><strong>Career Goal:</strong> {{ r.goal if r.goal else "Goal not available" }}</p>
+
+    <p>
+        <strong>Analyzed:</strong>
+        {% if r.analyzed_at %}
+            {{ r.analyzed_at.strftime("%d %B %Y, %I:%M %p") }}
+        {% else %}
+            Date not available
+        {% endif %}
+    </p>
+
+    <hr>
+
+    <h3>Resume Preview</h3>
+    <p>{{ r.resume }}</p>
+
+    <hr>
+
+    <h3>Skills</h3>
+
+    {% if r.result.get("skills") %}
+        <ul>
+            {% for s in r.result.get("skills", []) %}
+                <li>{{ s }}</li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p>No relevant skills were found in your resume for this career goal.</p>
+    {% endif %}
+
+
+    <h3>Missing Skills</h3>
+
+    {% if r.result.get("missing_skills") %}
+        <ul>
+            {% for s in r.result.get("missing_skills", []) %}
+                <li>{{ s }}</li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p>No major skill gaps were identified for this career goal.</p>
+    {% endif %}
+
+
+    <h3>Roadmap</h3>
+
+    {% if r.result.get("roadmap") %}
+        <ul>
+            {% for s in r.result.get("roadmap", []) %}
+                <li>{{ s }}</li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p>No roadmap is required based on the current skills.</p>
+    {% endif %}
+
+</div>
+
+{% endfor %}
+
+{% endblock %}
